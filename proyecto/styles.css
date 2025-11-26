@@ -1,0 +1,539 @@
+/* configuracion inicial */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+/* encabezado */
+/* se uso de Flexbox para alinear el logo y el menu horizontalmente */
+#encabezado{
+    height: 106px;
+    width: 100vw;
+    background-color: rgb(31, 32, 32);
+    gap: 200px;
+    display: flex;                 
+    align-items: center;           
+    justify-content: space-between;
+
+    padding: 0 90px;               
+    box-sizing: border-box;        
+}
+
+#logo {
+    height: 40px;
+    width: 40px;  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estilos de la lista del menu*/
+.menu{
+    list-style: none;   
+    padding: 0;
+    margin: 8px;
+    display: flex;                 
+    align-items: center;           
+    justify-content: space-between;
+    gap: 60px;    
+}
+
+/* Estilos de los enlaces del menu */
+.menu li a {
+    color: white;
+    -webkit-text-stroke: 0.4px black; 
+    font-size: 16px;
+    font-weight: bold;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-decoration: none;
+}
+
+/* son las div que separan secciones */
+#divSeparacion{
+    height: 3px;
+    width: 100vw;
+    background-color: rgb(0, 0, 0);
+    margin-top: 0px;
+}
+
+#divSeparacion2{
+    height: 3px;
+    width: 100vw;
+    background-color: rgb(255, 255, 255);
+    margin-top: 0px;
+}
+
+/* parte de la bienvenida */
+/* se uso posición relativa para poder usar el pseudo-elemento ::before para el fondo */
+#contenidoInicio {
+    position: relative;
+    height: 100vh;  
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* se añade la imagen de bienvenida ajustada mediante pseudo-elemento */
+#contenidoInicio::before {
+    content: "";
+    position: absolute;
+    top: 0px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-image: url("carne.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: -1; /*coloca un elemento por detrás del resto*/
+}
+
+/* Se le da formato al mensaje de bienvenida con sombra incluida */
+#textoBienvenida{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif   ;
+    font-size:60px;
+    color: rgb(255, 255, 255);
+    text-shadow: 
+        8px 2px 0 black,
+        -2px -2px 0 black,
+        2px -2px 0 black,  /* esto genera sombra */
+        -2px 2px 0 black;
+    font-weight: bold;
+    text-align: right;
+    padding-top: 220px; 
+    padding-right: 43px; 
+}
+
+#eslogan{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 20px;
+    font-weight: bold;
+    padding-top: -20px; 
+    font-size:24px;
+    color: rgb(255, 255, 255);
+    text-align: right;
+    padding-right: 100px; 
+    text-shadow: 
+        1px 2px 0 black,
+        -2px -2px 0 black,
+        2px -2px 0 black,
+        -2px 2px 0 black;
+}
+
+/* parte de la presentacion del restaurante */
+/* se utiliza layout de dos columnas usando flexbox */
+#presentacion {
+    height: 100vh;
+    width: 100vw;
+    background-image: url("fondoPresentacion.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;    
+
+    overflow: hidden;
+
+    display: flex;          
+}
+
+#imagenPresentacion {
+    width: 50%;
+    display: flex;                 
+    justify-content: center;       
+    align-items: center;           
+}
+
+#textoPresentacion{
+    width: 50%; 
+    display: flex;          
+    justify-content: center;   
+    align-items: center;       
+    position: relative;        
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
+    flex-direction: column; 
+}
+
+/* Se ajusta de posición vertical para el texto de presentación */
+#textoPresentacion h1{
+    position: relative;
+    top: -80px;   
+     color: rgb(0, 0, 0);
+}
+
+#textoPresentacion p{
+    font-size: 23px;
+    position: relative;
+    top: -80px;   
+}
+
+.textoSubtitulos{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size:60px;
+}
+
+/* Parte donde compienza el menu, comenzando por los platillos */
+/* se configuró para que ocupen toda la pantalla o mas y con fondo */
+#menu{
+    height: 250vh;
+    width: 100vw;
+    background-color: rgb(18, 18, 18);
+    background-image: url("fondoMenu.jpg");
+      display: flex;              
+    flex-direction: column;     
+    align-items: center;        
+    z-index: -1;    
+
+    overflow: hidden;
+}
+
+#menuBebidas{
+    height: 280vh;
+    width: 100vw;
+    background-color: rgb(18, 18, 18);
+    background-image: url("fondoMenu.jpg");
+      display: flex;              
+    flex-direction: column;     
+    align-items: center;        
+    z-index: -1;    
+
+    overflow: hidden;
+}
+
+#menuPostres{
+    height: 100vh;
+    width: 100vw;
+    background-color: rgb(18, 18, 18);
+    background-image: url("fondoMenu.jpg");
+      display: flex;              
+    flex-direction: column;     
+    align-items: center;        
+    z-index: -1;    
+
+    overflow: hidden;
+}
+
+#menu h1 {
+    color: white;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    text-shadow: 
+        8px 2px 0 black,
+        -2px -2px 0 black,
+        2px -2px 0 black,
+        -2px 2px 0 black;
+}
+
+/* aqui se le da estilo a la parte de los platillos */
+.platillo {
+    width: 80%;              
+    max-width: 1000px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+    margin: 40px 0;        
+}
+
+.platilloImagen img {
+    width: 300px;
+    height: 250px;
+    object-fit: cover;         
+    border-radius: 8px;
+}
+
+.platilloInformacion {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   
+    max-width: 800px;
+}
+
+.categoria {
+    font-size: 14px;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.platilloInformacion h2 {
+    margin: 5px 0;
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* configuracion que ocuparemos para describir cosas en distintas secciones */
+.descripcion {
+    margin-top: 10px;
+    font-size: 17px;
+    color: #ffffff;
+    line-height: 1.5;
+}
+
+.precio {
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #c01c1c; 
+}
+
+/* aqui se le da distinto estilos para las bebidas */
+.platilloBebida {
+    width: 80%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+    margin: 40px 0;
+}
+
+.platilloBebida img {
+    width: 170px;      
+    height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Lista simple de bebidas  */
+.bebida-simple {
+    width: 70%;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #444;
+    color: white;
+    font-size: 20px;
+}
+
+ /* formato que se le da a la parte de las bebidas, color de letra, tamaño, color*/
+#subtitulos-bebidas{
+    color: rgb(255, 255, 255);
+    font-size: 35px;
+    text-shadow: 
+        4px 1px 0 black,
+        -1px -1px 0 black,
+        1px -1px 0 black,
+        -1px 1px 0 black;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.precio-simple {
+    font-weight: bold;
+    color: #c62d2d;
+}
+
+/* aqui comienza la parte de los postres y se le da formato */
+#contenedorPostres {
+    width: 100%;
+    display: flex;
+    justify-content: center;   
+    align-items: center;
+    gap: 60px;                 
+    margin-top: -40px;
+}
+
+#galeria{
+    height: 140vh;
+    width: 100vw;
+    background-color: rgb(18, 18, 18);
+    background-image: url("fondoMenu.jpg");
+      display: flex;              
+    flex-direction: column;     
+    align-items: center;        
+    z-index: -1;    
+    
+    overflow: hidden;
+}
+
+#titulo {
+    color: white;
+    text-shadow: 
+        8px 2px 0 black,
+        -2px -2px 0 black,
+        2px -2px 0 black,
+        -2px 2px 0 black;
+}
+
+/* Se crean cajas flotantes para postres */
+.postreCaja {
+    background-color: rgba(0,0,0,0.4);
+    padding: 20px;
+    border-radius: 10px;
+    width: 390px;
+    height: 320px;
+    text-align: center;
+    margin-top: 150px;
+}
+
+.postreImagen img {
+    width: 200px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+                                 /* formato que se le da la parte donde se describe 
+                                    sobre los postres*/
+.informacionCajas h2 {
+    color: white;
+    font-size: 26px;
+    margin: 10px 0;
+}
+
+.informacionCajas.descripcion {
+    color: #ddd;      
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.informacionCajas.precio {
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #c01c1c;
+}
+
+/* Contenedores de filas de Galería */
+#contenedorGaleria1 {
+    width: 100%;
+    display: flex;
+    justify-content: center;   
+    align-items: center;
+    gap: 160px;                 
+    margin-top: -120px;
+}
+#contenedorGaleria2 {
+    width: 100%;
+    display: flex;
+    justify-content: center;   
+    align-items: center;
+    gap: 160px;                 
+    margin-top: -40px;
+}
+
+.galeriaCaja {
+    background-color: rgba(0,0,0,0.4);
+    padding: 20px;
+    border-radius: 10px;
+    width: 480px;
+    text-align: center;
+    margin-top: 100px;
+}
+
+.galeriaImagen img {
+    width: 340px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Aqui comienza la parte de promociones */
+#promociones{
+    height: 130vh;
+    width: 100vw;
+    background-color: rgb(18, 18, 18);
+    background-image: url("fondoMenu.jpg");
+      display: flex;              
+    flex-direction: column;     
+    align-items: center;        
+    z-index: -1;    
+
+    overflow: hidden;
+}
+
+#tituloPromociones {
+    color: white;
+    text-shadow: 
+        8px 2px 0 black,
+        -2px -2px 0 black,
+        2px -2px 0 black,
+        -2px 2px 0 black;
+    margin-top: 40px;
+}
+
+#contenedorPromociones1,
+#contenedorPromociones2 {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    margin-top: 40px;
+}
+
+/* Aqui se crearon tarjetas de promoción con efecto hover */
+.promocionCaja {
+    background: linear-gradient(145deg, #222, #111);
+    padding: 30px 20px;
+    border-radius: 15px;
+    width: 300px;
+    text-align: center;
+    margin-top: 60px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.promocionCaja:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.7);
+}
+
+.promocionIcono {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.informacionCajas h2 {
+    color: white;
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.informacionCajas .descripcion {
+    color: #ddd;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+/* Aqui es el pie de pagina e igual se le da un formato distinto al resto */
+#piePagina {
+    width: 100vw;
+    background-color: rgb(31, 32, 32);
+    color: white;
+    padding: 40px 0 20px 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    box-shadow: 0 -5px 10px rgba(0,0,0,0.3);
+}
+
+#contenidoFooter {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footerSeccion h3 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px black;
+}
+
+.footerSeccion p {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+#derechos {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #777575;
+    text-shadow: 1px 1px 2px black;
+}
